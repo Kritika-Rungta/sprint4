@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letterly — AI Cover Letter Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <i data-lucide="feather"></i>
+            </span>
+            <div class="brand-text">
+              <div class="brand-name-row">
+                <span class="brand-name">Letterly</span>
+                <span class="brand-divider" aria-hidden="true">/</span>
+                <h1 class="page-title">AI Cover Letter Studio</h1>
+              </div>
+            </div>
+          </div>
+
+          <nav class="topbar-nav" aria-label="Workspace status">
+            <span class="status-pill" id="topModeIndicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Template Mode</span>
+            </span>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Two-Column Workspace -->
+      <main class="workspace">
+        <!-- LEFT: Form Panel -->
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-header">
+            <h2 id="form-heading">Candidate &amp; Role Details</h2>
+            <p class="panel-subtitle">
+              Provide accurate information about yourself and the target role.
+            </p>
+          </div>
+
+          <form id="coverLetterForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="candidateName">
+                  Candidate Name <span class="required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="candidateName"
+                  name="candidateName"
+                  placeholder="e.g., Priya Nair"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-candidateName"
+                />
+                <span class="field-error" id="error-candidateName" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">
+                  Email <span class="optional">(optional)</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="e.g., priya@example.com"
+                  autocomplete="email"
+                  maxlength="120"
+                  aria-describedby="error-email"
+                />
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="jobTitle">
+                  Job Title <span class="required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="jobTitle"
+                  name="jobTitle"
+                  placeholder="e.g., Frontend Developer Intern"
+                  maxlength="120"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-jobTitle"
+                />
+                <span class="field-error" id="error-jobTitle" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="targetCompany">
+                  Target Company <span class="required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="targetCompany"
+                  name="targetCompany"
+                  placeholder="e.g., Linear"
+                  maxlength="120"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-targetCompany"
+                />
+                <span class="field-error" id="error-targetCompany" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="experienceLevel">Experience Level</label>
+                <select id="experienceLevel" name="experienceLevel">
+                  <option value="Student / Fresher">Student / Fresher</option>
+                  <option value="Entry Level">Entry Level</option>
+                  <option value="Experienced">Experienced</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="tone">Tone</label>
+                <select id="tone" name="tone">
+                  <option value="Professional">Professional</option>
+                  <option value="Confident">Confident</option>
+                  <option value="Concise">Concise</option>
+                  <option value="Enthusiastic">Enthusiastic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="skills">
+                Key Skills <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="skills"
+                name="skills"
+                rows="2"
+                placeholder="JavaScript, React, HTML, CSS"
+                maxlength="500"
+                required
+                aria-required="true"
+                aria-describedby="skills-hint error-skills"
+              ></textarea>
+              <span class="field-hint" id="skills-hint">
+                List your relevant skills separated by commas.
+              </span>
+              <span class="field-error" id="error-skills" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="jobDescription">
+                Job Description <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="jobDescription"
+                name="jobDescription"
+                rows="5"
+                placeholder="Paste the job description, key responsibilities, and required qualifications here..."
+                maxlength="6000"
+                required
+                aria-required="true"
+                aria-describedby="error-jobDescription"
+              ></textarea>
+              <span class="field-error" id="error-jobDescription" role="alert"></span>
+            </div>
+
+            <!-- Resume Upload (PDF extraction via Express + unpdf; optional AI context) -->
+            <div class="field">
+              <div class="label-row">
+                <label for="resumeFile">Resume Upload <span class="optional">(optional)</span></label>
+                <span class="meta-tag">PDF only · Max 5 MB</span>
+              </div>
+
+              <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload PDF resume">
+                <input
+                  type="file"
+                  id="resumeFile"
+                  name="resumeFile"
+                  accept="application/pdf,.pdf"
+                  class="sr-only-input"
+                />
+                <div class="upload-prompt" id="uploadPrompt">
+                  <span class="upload-icon" aria-hidden="true">
+                    <i data-lucide="file-up"></i>
+                  </span>
+                  <div class="upload-text">
+                    <strong>Click or drag a PDF resume here</strong>
+                    <span>Used to personalize AI Mode drafts</span>
+                  </div>
+                </div>
+
+                <div class="upload-selected" id="uploadSelected" hidden>
+                  <div class="file-info">
+                    <span class="file-icon" id="resumeStatusIcon" aria-hidden="true">
+                      <i data-lucide="file-check-2"></i>
+                    </span>
+                    <div class="file-meta">
+                      <strong id="selectedFileName"></strong>
+                      <span id="selectedFileSize"></span>
+                    </div>
+                  </div>
+                  <div class="file-actions">
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-xs"
+                      id="previewResumeBtn"
+                      hidden
+                      aria-expanded="false"
+                      aria-controls="resumePreviewBox"
+                    >
+                      Preview
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-xs"
+                      id="replaceResumeBtn"
+                      aria-label="Replace selected resume"
+                    >
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-xs"
+                      id="removeResumeBtn"
+                      aria-label="Remove selected resume"
+                    >
+                      <i data-lucide="x" aria-hidden="true"></i>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="resume-preview-box" id="resumePreviewBox" hidden>
+                <div class="resume-preview-header">
+                  <span>Extracted Resume Text (session memory only)</span>
+                </div>
+                <pre class="resume-preview-text" id="resumePreviewText"></pre>
+              </div>
+
+              <span class="field-error" id="error-resumeFile" role="alert"></span>
+              <span class="field-hint">
+                Processed temporarily in memory—never stored. Transmitted to Google Gemini only when you generate in AI Mode.
+              </span>
+            </div>
+
+            <div class="field">
+              <span class="label-text" id="generationModeLabel">Generation Mode</span>
+              <div class="mode-toggle" role="radiogroup" aria-labelledby="generationModeLabel">
+                <label class="mode-option">
+                  <input type="radio" name="generationMode" value="Template" checked />
+                  <span>Template Mode (Offline)</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="generationMode" value="AI" />
+                  <span>AI Mode (Gemini)</span>
+                </label>
+              </div>
+              <span class="field-hint">
+                Template Mode runs locally. AI Mode sends your details securely through the backend.
+              </span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="generateBtn">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Generate Cover Letter</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="resetBtn">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT: Output Panel -->
+        <section class="panel output-panel" aria-labelledby="output-heading">
+          <div class="output-toolbar">
+            <div class="output-title-group">
+              <h2 id="output-heading">Output Workspace</h2>
+              <span class="mode-badge" id="outputModeBadge">Template</span>
+              <span class="word-count" id="wordCount">0 words</span>
+            </div>
+
+            <div class="toolbar-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="regenerateBtn"
+                disabled
+                aria-label="Regenerate cover letter"
+              >
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span>Regenerate</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="copyBtn"
+                disabled
+                aria-label="Copy cover letter to clipboard"
+              >
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="downloadBtn"
+                disabled
+                aria-label="Download cover letter"
+              >
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite" hidden>
+            <div class="feedback-main">
+              <i data-lucide="info" id="feedbackIcon" aria-hidden="true"></i>
+              <span id="feedbackText"></span>
+            </div>
+            <div class="feedback-actions" id="feedbackActions" hidden>
+              <button type="button" class="btn btn-secondary btn-xs" id="retryAiBtn">
+                Retry AI
+              </button>
+              <button type="button" class="btn btn-secondary btn-xs" id="switchTemplateBtn">
+                Use Template Mode
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State (no fake generated content) -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">
+              <i data-lucide="file-text"></i>
+            </div>
+            <h3>Your cover letter will appear here</h3>
+            <p>Add your job details and generate a tailored letter.</p>
+          </div>
+
+          <!-- Editable Output Container (shown only when generated content exists) -->
+          <div class="editor-wrapper" id="editorWrapper" hidden>
+            <label for="coverLetterOutput" class="sr-only">Generated cover letter editor</label>
+            <textarea
+              id="coverLetterOutput"
+              class="letter-editor"
+              spellcheck="true"
+              disabled
+            ></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

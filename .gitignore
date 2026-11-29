@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+client/node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+backend/.env
+backend/.env.*
+client/.env
+client/.env.*
+!.env.example
+!backend/.env.example
+
+# Build outputs
+dist/
+client/dist/
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
