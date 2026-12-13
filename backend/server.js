@@ -10,10 +10,13 @@ const port = Number(process.env.PORT) || 5000;
 
 // Trust first reverse-proxy hop in production (Render/Railway/Fly) so IP rate limiting works accurately
 app.set('trust proxy', 1);
-const allowedOrigins = (process.env.ALLOWED_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = [
+  ...(process.env.ALLOWED_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  'https://sprint4-swart.vercel.app',
+];
 
 // Security headers
 app.use(helmet());

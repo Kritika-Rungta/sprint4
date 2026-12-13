@@ -87,7 +87,7 @@ npm install
    GEMINI_API_KEY=your_actual_gemini_api_key_here
    ALLOWED_ORIGIN=http://localhost:5173
    ```
-2. *(Optional for production frontend builds)* Copy `client/.env.example` to `client/.env` and set `VITE_API_BASE_URL` to your deployed backend URL.
+2. The frontend defaults to the deployed backend at `https://sprint4-p3ht.onrender.com`. To use another backend, set `VITE_API_BASE_URL` in the frontend deployment environment and rebuild.
 3. **Never** put `GEMINI_API_KEY` in `client/` or any `VITE_` variable—Vite bundles `VITE_*` values into public browser JavaScript.
 
 ## 9. How to Start Backend
@@ -141,8 +141,8 @@ Deterministic JavaScript interpolation in `client/src/templateEngine.js` builds 
 - **Empty PDF extraction (`422`):** Scanned/image-only PDFs lack selectable text; upload a text-based PDF or enter details directly in the form.
 
 ## 18. Deployment Preparation
-- **Frontend (`client/`):** Deploy to **Vercel**, **Netlify**, or **Cloudflare Pages** using build command `npm run build`, output directory `dist`, root directory `client`, and env var `VITE_API_BASE_URL=https://your-backend-domain`.
-- **Backend (`backend/`):** Deploy to **Render**, **Railway**, or **Fly.io** (Node 22+) using root directory `backend`, build `npm install`, start `npm start`, and env vars `GEMINI_API_KEY` + `ALLOWED_ORIGIN=https://your-frontend-domain`. Verify `GET /api/health` after deploying.
+- **Frontend (`client/`):** Deploy to **Vercel**, **Netlify**, or **Cloudflare Pages** using build command `npm run build`, output directory `dist`, and root directory `client`. The current deployment uses `https://sprint4-swart.vercel.app`.
+- **Backend (`backend/`):** Deploy to **Render**, **Railway**, or **Fly.io** (Node 22+) using root directory `backend`, build `npm install`, and start `npm start`. Set `GEMINI_API_KEY` and `ALLOWED_ORIGIN=https://sprint4-swart.vercel.app` in the backend environment. The current backend CORS configuration also allows this frontend origin. Verify `GET /api/health` after deploying.
 
 ## 19. Known Limitations
 - Image-only / scanned PDFs cannot be parsed without OCR.
